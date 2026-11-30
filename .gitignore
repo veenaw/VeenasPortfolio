@@ -6,3 +6,4 @@ coverage/
 !*.example
 __pycache__/
 .pytest_cache/
+/.codex/config.toml
