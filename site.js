@@ -8,7 +8,13 @@ function setupSmoothScrolling(win, doc) {
         return;
       }
 
-      const target = doc.querySelector(href);
+      let id = href.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch {
+        // Try the literal fragment if it contains invalid percent escapes.
+      }
+      const target = doc.getElementById(id);
       if (!target) {
         return;
       }

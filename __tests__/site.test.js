@@ -97,6 +97,21 @@ describe('Veena Portfolio Site interactions', () => {
     }
   });
 
+  test.each(['release:notes', 'release notes'])('scrolls to a section with ID %s', id => {
+    const link = document.createElement('a');
+    link.setAttribute('href', '#' + encodeURIComponent(id));
+    const target = document.createElement('section');
+    target.id = id;
+    target.scrollIntoView = jest.fn();
+    document.body.append(link, target);
+    initSiteInteractions(window, document);
+
+    const click = new MouseEvent('click', { cancelable: true });
+    link.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+    expect(target.scrollIntoView).toHaveBeenCalledTimes(1);
+  });
+
   test('fade-in sections are observed when IntersectionObserver is available', () => {
     loadHtmlIntoDocument();
 

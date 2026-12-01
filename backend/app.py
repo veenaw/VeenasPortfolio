@@ -36,12 +36,10 @@ inflight = asyncio.Semaphore(3)
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=6000)
 
-    @field_validator('message')
+    @field_validator('message', mode='before')
     @classmethod
-    def nonblank(cls, value):
-        if not value.strip():
-            raise ValueError('Message must not be blank')
-        return value.strip()
+    def trim_message(cls, value):
+        return value.strip() if isinstance(value, str) else value
 
 @app.middleware('http')
 async def bound_body(request: Request, call_next):

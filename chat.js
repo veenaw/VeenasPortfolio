@@ -48,7 +48,10 @@ function initChat(doc, win) {
         throw new Error(response.status === 429 ? 'The assistant is busy. Try again in a minute.' : 'The assistant is unavailable. Please try again or contact Veena.');
       }
       const data = await response.json();
-      if (typeof data.answer !== 'string' || !Array.isArray(data.sources)) throw new Error('Could not read the answer. Please try again.');
+      if (typeof data?.answer !== 'string' || !data.answer.trim() || !Array.isArray(data.sources) ||
+          !data.sources.every(source => source && ['id', 'title', 'text'].every(field => typeof source[field] === 'string'))) {
+        throw new Error('Could not read the answer. Please try again.');
+      }
       const article = add('Veena’s AI assistant', data.answer);
       data.sources.forEach(source => {
         const details = doc.createElement('details');

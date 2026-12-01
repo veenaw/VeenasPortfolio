@@ -34,4 +34,22 @@ describe('portfolio chat', () => {
     expect(document.querySelector('#chat-status').textContent).toContain('busy');
     expect(document.querySelector('form button').disabled).toBe(false);
   });
+
+  test('a malformed source cannot leave a partial answer in the conversation', async () => {
+    win.fetch.mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        answer: 'Answer with incomplete sources',
+        sources: [{ id: 'weave', title: 'Weave', text: 'Go pipelines' }, null]
+      })
+    });
+    document.querySelector('textarea').value = 'Go?';
+    submit();
+    await tick();
+
+    expect(document.querySelectorAll('#chat-log article')).toHaveLength(1);
+    expect(document.querySelector('#chat-status').textContent).toContain('Could not read the answer');
+    expect(document.querySelector('textarea').value).toBe('Go?');
+    expect(document.querySelector('form button').disabled).toBe(false);
+  });
 });
