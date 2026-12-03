@@ -2,10 +2,11 @@
 
 ## 1. Follow one question
 
-Trace `index.html` → `chat.js` → POST `/api/chat` → `backend/app.py` → OpenAI.
-The API key lives on the server. `chat-config.js` contains only a public URL.
-Try an empty question, stop the backend, and send a question over 6,000 characters
-using an HTTP client. Explain why each request receives its status code.
+Trace `index.html` → `chat.js` → `backend/knowledge.json`. Try a preset topic,
+a question about education, and a term with no match.
+
+For the optional FastAPI service, follow POST `/api/chat` → `backend/app.py` →
+OpenAI using an HTTP client. The API key lives in the server environment.
 
 ## 2. Learn grounding before retrieval
 

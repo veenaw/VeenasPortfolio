@@ -579,7 +579,7 @@
                 <a href="#projects" class="nav-link">Projects</a>
                 <a href="#education" class="nav-link">Education</a>
                 <a href="#contact" class="nav-link">Contact</a>
-                <a href="#ask" class="nav-link">Ask AI</a>
+                <a href="#ask" class="nav-link">Résumé Q&amp;A</a>
             </div>
         </div>
     </nav>
@@ -629,19 +629,19 @@
         <div class="main-content">
             <section id="ask" class="section chat-section">
                 <h2 class="section-title">Ask about Veena</h2>
-                <p class="chat-intro">Explore my backend and AI experience with my AI portfolio assistant. Answers use curated résumé facts; expand the sources to check the evidence.</p>
+                <p class="chat-intro">Choose a topic or ask a question to find relevant excerpts from my résumé.</p>
                 <div class="chat-prompts">
                     <button type="button" data-question="What is Veena’s strongest Go and distributed systems experience?">Go &amp; distributed systems</button>
                     <button type="button" data-question="What has Veena built with AI?">AI experience</button>
                     <button type="button" data-question="Give examples of Veena improving performance and reliability.">Performance &amp; reliability</button>
                 </div>
-                <div id="chat-log" role="log" aria-label="Portfolio conversation" aria-live="polite"></div>
+                <div id="chat-log" aria-label="Résumé search results"></div>
                 <form id="chat-form">
-                    <label for="chat-question">Your question or a job description</label>
+                    <label for="chat-question">Your résumé question</label>
                     <textarea id="chat-question" maxlength="6000" required placeholder="What experience does Veena have with reliable backend systems?"></textarea>
-                    <button class="btn btn-primary" type="submit">Ask assistant</button>
+                    <button class="btn btn-primary" type="submit">Search résumé</button>
                 </form>
-                <p id="chat-status" role="status">AI can make mistakes. Questions are sent to OpenAI to generate answers. Avoid sharing private information. Each question is answered independently.</p>
+                <p id="chat-status" role="status">Search runs in your browser.</p>
             </section>
 
             <section id="about" class="section fade-in">
@@ -939,7 +939,6 @@
     </footer>
 
     <script src="site.js"></script>
-    <script src="chat-config.js"></script>
-    <script src="chat.js"></script>
+    <script src="chat.js?v=resume-search"></script>
 </body>
 </html>
